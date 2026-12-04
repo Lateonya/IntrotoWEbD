@@ -1,0 +1,133 @@
+h1{
+
+    color:darkslategrey
+    
+}
+h1{
+   font-size: 48px;
+  
+}   
+
+p {
+line-height: 1.6;
+}
+
+
+h2{
+
+    color:darkslategrey
+}
+h1 {
+font-size: 3rem;
+}
+
+@media (max-width: 600px) {
+h1 {
+font-size: 2rem;
+}
+}
+
+
+h2{
+   font-size: 36px;
+}
+h3{
+
+    color:darkslategrey
+}
+
+.highlight
+{
+
+  background-color:beige;
+  padding: 8px;  
+}
+
+.container
+{
+    width: 600px;
+padding: 20px;
+ border: 10px solid darkslategrey;
+ margin-bottom: 10px;
+  
+}
+
+
+
+body {
+font-family: Georgia, Times, serif;
+}
+
+.minih {
+  font-size: 30px;
+  
+}
+
+header {
+padding: 16px;
+}
+
+section {
+padding: 16px;
+margin-bottom: 24px;
+}
+
+p {
+margin: 8px 0 16px;
+}
+
+.nav-link{
+    display: inline-block;
+    padding: 8px 16px;
+    text-decoration: none;
+    color: darkslategrey;
+    transition: background-color 0.3s color 0.3s;
+}
+
+.nav-link:hover {
+background-color: #0066cc;
+color: white;
+}
+
+.nav-link:focus {
+outline: 2px solid #0066cc;
+outline-offset: 2px;
+}
+
+.nav-link:active {
+background-color: #002244;
+color: white;
+}
+
+nav a {
+display: inline-block;
+width: 100px;
+padding: 10px;
+text-align: center;
+background-color: #83cdff;
+color: white;
+}
+
+
+.navh{
+display: flex;
+flex-direction: column;
+gap: 1rem;
+}
+
+@media (min-width: 768px) {
+.navh{ 
+flex-direction: row;
+
+}
+}
+@media (min-width: 1024px) {
+.container {
+max-width: 960px;
+}
+}
+
+button:focus-visible {
+outline: 3px solid #0066cc;
+outline-offset: 2px;
+}
