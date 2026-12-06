@@ -87,8 +87,100 @@ Explore flowing movements with mindful breathing.<br>
 <br>
 <fieldset>
 <legend>Class choice and Experience level</legend>
-<input type="text" name="Class interest" required>
-<input type="text" name="Experience level" required>
+<div class="container">
+    <h2>Class Preference Selector</h2>
+
+    <label for="classSelect">Choose your preferred class:</label>
+
+    <select id="classSelect">
+        <option value="">Select a class</option>
+        <option value="Gentle">Gentle</option>
+        <option value="Vinyasa">Vinyasa</option>
+        <option value="Restorative">Restorative</option>
+    </select>
+
+    <button onclick="savePreference()">Save Preference</button>
+
+    <p id="message"></p>
+</div>
+
+<script>
+    // Load saved preference when page opens
+    window.onload = function () {
+        const savedClass = localStorage.getItem("preferredClass");
+
+        if (savedClass) {
+            document.getElementById("classSelect").value = savedClass;
+            document.getElementById("message").textContent =
+                "Your saved preference is: " + savedClass;
+        }
+    };
+
+    // Save user's class preference
+    function savePreference() {
+        const selectedClass =
+            document.getElementById("classSelect").value;
+
+        if (selectedClass === "") {
+            document.getElementById("message").textContent =
+                "Please select a class first.";
+            return;
+        }
+
+        localStorage.setItem("preferredClass", selectedClass);
+
+        document.getElementById("message").textContent =
+            "Your preference (" + selectedClass + ") has been saved!";
+    }
+</script>
+
+<div class="container">
+    <h2>Experience Level</h2>
+
+    <label for="classSelect">Choose your preferred class:</label>
+
+    <select id="classSelect">
+        <option value="">Select a class</option>
+        <option value="Beginner">Beginner</option>
+        <option value="Intermediate">Intermediate</option>
+        <option value="Advanced">Advanced</option>
+    </select>
+
+    <button onclick="savePreference()">Save Preference</button>
+
+    <p id="message"></p>
+</div>
+
+<script>
+    // Load saved preference when page opens
+    window.onload = function () {
+        const savedClass = localStorage.getItem("preferredClass");
+
+        if (savedClass) {
+            document.getElementById("classSelect").value = savedClass;
+            document.getElementById("message").textContent =
+                "Your saved preference is: " + savedClass;
+        }
+    };
+
+    // Save user's class preference
+    function savePreference() {
+        const selectedClass =
+            document.getElementById("classSelect").value;
+
+        if (selectedClass === "") {
+            document.getElementById("message").textContent =
+                "Please select a class first.";
+            return;
+        }
+
+        localStorage.setItem("preferredClass", selectedClass);
+
+        document.getElementById("message").textContent =
+            "Your preference (" + selectedClass + ") has been saved!";
+    }
+</script>
+
 </fieldset>
 <fieldset>
 <legend>Preferred Contact Method with Message(if needed)</legend>
