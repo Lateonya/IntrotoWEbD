@@ -72,37 +72,36 @@ Explore flowing movements with mindful breathing.<br>
 <br>
 </fieldset>
 
- <h2>Registration Form</h2>
-<div class="form-container">
+<br>
 
-    <h2>Event Registration</h2>
+
+<div class="registration-form">
+
+  <h2>Registration Form</h2>
 
     <form id="registrationForm" novalidate>
 
-        <!-- First Name -->
         <div class="form-group">
             <label for="firstName">First Name:</label>
-            <input type="text" id="firstName" name="firstName">
-            <span id="firstError" class="error"></span>
+            <input type="text" id="firstName">
+            <div id="firstError" class="error"></div>
         </div>
 
-        <!-- Last Name -->
         <div class="form-group">
             <label for="lastName">Last Name:</label>
-            <input type="text" id="lastName" name="lastName">
-            <span id="lastError" class="error"></span>
+            <input type="text" id="lastName">
+            <div id="lastError" class="error"></div>
         </div>
 
-        <!-- Email -->
         <div class="form-group">
-            <label for="email">Email Address:</label>
-            <input type="text" id="email" name="email">
-            <span id="emailError" class="error"></span>
+            <label for="email">Email:</label>
+            <input type="text" id="email">
+            <div id="emailError" class="error"></div>
         </div>
 
         <button type="submit">Register</button>
 
-        <p id="successMessage" class="success"></p>
+        <div id="successMessage" class="success"></div>
 
     </form>
 
@@ -110,83 +109,63 @@ Explore flowing movements with mindful breathing.<br>
 
 <script>
 
-// Wait until the page is loaded
-document.addEventListener("DOMContentLoaded", function() {
+// Select the registration form
+const form = document.querySelector("#registrationForm");
 
-    const form = document.getElementById("registrationForm");
+// Listen for the submit button click
+form.addEventListener('submit', function(event) {
 
-    form.addEventListener("submit", function(event) {
+    // Prevent loading another page
+    event.preventDefault();
 
-        // Stop the form from leaving events.html
-        event.preventDefault();
+    // Get input values
+    const firstName = document.querySelector("#firstName").value.trim();
+    const lastName = document.querySelector("#lastName").value.trim();
+    const email = document.querySelector("#email").value.trim();
 
-        let firstName =
-            document.getElementById("firstName").value.trim();
+    let valid = true;
 
-        let lastName =
-            document.getElementById("lastName").value.trim();
+    // Clear previous errors
+    document.querySelector("#firstError").textContent = "";
+    document.querySelector("#lastError").textContent = "";
+    document.querySelector("#emailError").textContent = "";
+    document.querySelector("#successMessage").textContent = "";
 
-        let email =
-            document.getElementById("email").value.trim();
+    // First Name Validation
+    if (firstName === "") {
+        document.querySelector("#firstError").textContent =
+            "First name is required.";
+        valid = false;
+    }
 
-        let valid = true;
+    // Last Name Validation
+    if (lastName === "") {
+        document.querySelector("#lastError").textContent =
+            "Last name is required.";
+        valid = false;
+    }
 
-        // Clear old error messages
-        document.getElementById("firstError").textContent = "";
-        document.getElementById("lastError").textContent = "";
-        document.getElementById("emailError").textContent = "";
-        document.getElementById("successMessage").textContent = "";
+    // Email Validation
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-        // Validate First Name
-        if (firstName === "") {
-            document.getElementById("firstError").textContent =
-                "First name is required.";
-            valid = false;
-        } else if (!/^[a-zA-Z\s'-]+$/.test(firstName)) {
-            document.getElementById("firstError").textContent =
-                "Please enter a valid first name.";
-            valid = false;
-        }
+    if (email === "") {
+        document.querySelector("#emailError").textContent =
+            "Email is required.";
+        valid = false;
+    } else if (!emailPattern.test(email)) {
+        document.querySelector("#emailError").textContent =
+            "Please enter a valid email address.";
+        valid = false;
+    }
 
-        // Validate Last Name
-        if (lastName === "") {
-            document.getElementById("lastError").textContent =
-                "Last name is required.";
-            valid = false;
-        } else if (!/^[a-zA-Z\s'-]+$/.test(lastName)) {
-            document.getElementById("lastError").textContent =
-                "Please enter a valid last name.";
-            valid = false;
-        }
-
-        // Validate Email
-        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-        if (email === "") {
-            document.getElementById("emailError").textContent =
-                "Email address is required.";
-            valid = false;
-        } else if (!emailPattern.test(email)) {
-            document.getElementById("emailError").textContent =
-                "Please enter a valid email address.";
-            valid = false;
-        }
-
-        // Display successful validation
-        if (valid) {
-            document.getElementById("successMessage").textContent =
-                "Registration successful!";
-
-            // Form stays on the same page
-        }
-
-    });
+    // Success Message
+    if (valid) {
+        document.querySelector("#successMessage").textContent =
+            "Registration successful!";
+    }
 
 });
-
 </script>
-
-   
 <br>
 <fieldset>
 <legend>Class choice and Experience level</legend>
@@ -213,8 +192,8 @@ document.addEventListener("DOMContentLoaded", function() {
         const savedClass = localStorage.getItem("preferredClass");
 
         if (savedClass) {
-            document.getElementById("classSelect").value = savedClass;
-            document.getElementById("message").textContent =
+            document.querySelector("#classSelect").value = savedClass;
+            document.querySelector("#message").textContent =
                 "Your saved preference is: " + savedClass;
         }
     };
@@ -222,17 +201,17 @@ document.addEventListener("DOMContentLoaded", function() {
     // Save user's class preference
     function savePreference() {
         const selectedClass =
-            document.getElementById("classSelect").value;
+            document.querySelector("#classSelect").value;
 
         if (selectedClass === "") {
-            document.getElementById("message").textContent =
+            document.querySelector("#message").textContent =
                 "Please select a class first.";
             return;
         }
 
         localStorage.setItem("preferredClass", selectedClass);
 
-        document.getElementById("message").textContent =
+        document.querySelector("#message").textContent =
             "Your preference (" + selectedClass + ") has been saved!";
     }
 </script>
@@ -260,8 +239,8 @@ document.addEventListener("DOMContentLoaded", function() {
         const savedClass = localStorage.getItem("preferredClass");
 
         if (savedClass) {
-            document.getElementById("classSelect").value = savedClass;
-            document.getElementById("message").textContent =
+            document.querySelector("#classSelect").value = savedClass;
+            document.querySelector("#message").textContent =
                 "Your saved preference is: " + savedClass;
         }
     };
@@ -269,17 +248,17 @@ document.addEventListener("DOMContentLoaded", function() {
     // Save user's class preference
     function savePreference() {
         const selectedClass =
-            document.getElementById("classSelect").value;
+            document.querySelector("#classSelect").value;
 
         if (selectedClass === "") {
-            document.getElementById("message").textContent =
+            document.querySelector("#message").textContent =
                 "Please select a class first.";
             return;
         }
 
         localStorage.setItem("preferredClass", selectedClass);
 
-        document.getElementById("message").textContent =
+        document.querySelector("#message").textContent =
             "Your preference (" + selectedClass + ") has been saved!";
     }
 </script>
