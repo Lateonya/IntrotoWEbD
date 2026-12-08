@@ -1,3 +1,53 @@
+/* Default desktop styles */
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Tablet preview */
+@media screen and (max-width: 768px) {
+    .container {
+        width: 95%;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+
+    .content {
+        flex-direction: column;
+    }
+}
+
+/* Mobile preview */
+@media screen and (max-width: 480px) {
+    .container {
+        width: 100%;
+        padding: 10px;
+    }
+
+    h1 {
+        font-size: 22px;
+    }
+
+    p {
+        font-size: 14px;
+    }
+
+    button {
+        width: 100%;
+    }
+
+    .content {
+        display: block;
+    }
+}
 h1{
 
     color:darkslategrey
@@ -131,3 +181,4 @@ button:focus-visible {
 outline: 3px solid #0066cc;
 outline-offset: 2px;
 }
+
